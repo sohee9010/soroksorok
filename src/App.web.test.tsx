@@ -33,6 +33,12 @@ describe("웹 버전", () => {
     expect(screen.queryByText("앱 정보")).toBeNull();
   });
 
+  it("홈의 첫선 배지가 출품 페이지로 이어진다", () => {
+    renderAt("/");
+    const badge = screen.getByRole("link", { name: "첫선 제1회 출품작" });
+    expect(badge.getAttribute("href")).toContain("booth=entry-mxztyokk-czgq3");
+  });
+
   it("사용법을 다시 보고 언제든 홈으로 돌아온다", () => {
     renderAt("/");
     fireEvent.click(screen.getByRole("link", { name: "사용법 다시 보기" }));

@@ -270,3 +270,15 @@
     color: var(--color-ink);
   }
 }
+
+/* 웹: 첫선 출품 배지 */
+.badge {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  border-radius: 6px;
+}
+
+.badge img {
+  display: block;
+}

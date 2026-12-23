@@ -24,6 +24,9 @@ import { promptForDate, wordForDate } from "../lib/today-word";
 import ui from "../styles/ui.module.css";
 import styles from "./Home.module.css";
 
+/** 첫선 출품 페이지 (웹에서만 보인다) */
+const EXPO_URL = "https://cheotseon.com/?booth=entry-mxztyokk-czgq3&utm_source=badge&utm_medium=embed";
+
 export default function Home() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -133,9 +136,14 @@ export default function Home() {
       )}
 
       {isWeb() ? (
-        <Link to="/start" className={`${ui.textButton} ${styles.guide}`}>
-          사용법 다시 보기
-        </Link>
+        <>
+          <Link to="/start" className={`${ui.textButton} ${styles.guide}`}>
+            사용법 다시 보기
+          </Link>
+          <a className={styles.badge} href={EXPO_URL} target="_blank" rel="noopener">
+            <img src="https://cheotseon.com/assets/expo/badge-1st.svg?v=2" alt="첫선 제1회 출품작" width="165" height="44" />
+          </a>
+        </>
       ) : (
         <AppInfo />
       )}
