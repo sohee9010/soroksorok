@@ -5,7 +5,7 @@ import { getWord } from "../lib/data";
 import { isWeb } from "../lib/env";
 import { RefineDemo, WordDemo, WriteDemo } from "./StartDemos";
 import { QUIZ_LENGTH } from "../lib/quiz";
-import { markStarted } from "../lib/storage";
+import { isStarted, markStarted } from "../lib/storage";
 import ui from "../styles/ui.module.css";
 import styles from "./Start.module.css";
 
@@ -84,6 +84,8 @@ export default function Start() {
   const [dir, setDir] = useState<"next" | "back" | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const last = step === STEPS.length;
+  // 웹 홈의 '사용법 다시 보기'로 들어왔는지. 이미 쓰던 사람이라 '시작하기' 대신 홈으로 돌려보낸다
+  const [replay] = useState(() => isWeb() && isStarted());
 
   const go = (to: number) => {
     if (to < 0 || to > STEPS.length || to === step) return;
@@ -115,6 +117,7 @@ export default function Start() {
   );
 
   const startApp = () => {
+    if (replay) return navigate("/", { replace: true });
     markStarted();
     navigate("/", { replace: true, state: { letterPopup: true } });
   };
@@ -163,7 +166,7 @@ export default function Start() {
             <div className={styles.sub}>
               {backButton}
               <button type="button" className={ui.buttonGhost} onClick={startApp}>
-                테스트 없이 시작하기
+                {replay ? "홈으로 돌아가기" : "테스트 없이 시작하기"}
               </button>
             </div>
           </>
@@ -174,8 +177,8 @@ export default function Start() {
             </button>
             <div className={styles.sub}>
               {backButton}
-              <button type="button" className={ui.buttonGhost} onClick={() => go(STEPS.length)}>
-                건너뛰기
+              <button type="button" className={ui.buttonGhost} onClick={replay ? startApp : () => go(STEPS.length)}>
+                {replay ? "그만 보기" : "건너뛰기"}
               </button>
             </div>
           </>

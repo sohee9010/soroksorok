@@ -132,7 +132,13 @@ export default function Home() {
         </Link>
       )}
 
-      {!isWeb() && <AppInfo />}
+      {isWeb() ? (
+        <Link to="/start" className={`${ui.textButton} ${styles.guide}`}>
+          사용법 다시 보기
+        </Link>
+      ) : (
+        <AppInfo />
+      )}
       </div>
 
       {letterPopup && (

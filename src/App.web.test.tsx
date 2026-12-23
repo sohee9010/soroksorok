@@ -33,6 +33,18 @@ describe("웹 버전", () => {
     expect(screen.queryByText("앱 정보")).toBeNull();
   });
 
+  it("사용법을 다시 보고 언제든 홈으로 돌아온다", () => {
+    renderAt("/");
+    fireEvent.click(screen.getByRole("link", { name: "사용법 다시 보기" }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("하루에 한 단어");
+    fireEvent.click(screen.getByRole("button", { name: "그만 보기" }));
+    fireEvent.click(screen.getByRole("link", { name: "사용법 다시 보기" }));
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    fireEvent.click(screen.getByRole("button", { name: "홈으로 돌아가기" }));
+    expect(screen.getByRole("link", { name: "사용법 다시 보기" })).toBeTruthy();
+    expect(screen.queryByRole("dialog", { name: /편지가 도착/ })).toBeNull();
+  });
+
   it("기록 메뉴는 버튼으로 열고 닫기 버튼으로 닫는다. 꾹 누르기 안내는 없다", async () => {
     await saveNote(note("a", "첫 글"));
     renderAt("/notes");
