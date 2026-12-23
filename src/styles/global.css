@@ -74,3 +74,14 @@ html.web body {
 html.web:has(> body[style*="overflow: hidden"]) {
   background: #b8b3aa;
 }
+
+/* 웹: 글씨체를 기다리는 짧은 동안 (lib/fonts.ts). 등장 애니메이션도 멈춰 두었다가 함께 시작한다 */
+html.fonts-wait body {
+  opacity: 0;
+}
+
+html.fonts-wait *,
+html.fonts-wait *::before,
+html.fonts-wait *::after {
+  animation-play-state: paused !important;
+}

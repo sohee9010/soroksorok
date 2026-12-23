@@ -7,6 +7,7 @@ import "@fontsource/nanum-pen-script/400.css";
 import "./styles/global.css";
 import App from "./App";
 import { isWeb, markWeb } from "./lib/env";
+import { revealWhenFontsReady } from "./lib/fonts";
 import { pickBackend } from "./lib/sdk-storage";
 import { initStorage, localBackend, syncAcrossTabs } from "./lib/storage";
 
@@ -17,7 +18,10 @@ async function boot() {
   } catch {
     await initStorage(localBackend).catch(() => undefined);
   }
-  if (isWeb()) syncAcrossTabs();
+  if (isWeb()) {
+    syncAcrossTabs();
+    void revealWhenFontsReady();
+  }
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <HashRouter>
