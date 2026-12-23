@@ -99,6 +99,14 @@
   padding-top: 20px;
 }
 
+.sub {
+  display: flex;
+}
+
+.sub > button {
+  flex: 1 1 auto;
+}
+
 /* 제목 속 '소록소록' + 뜻 물음표 */
 .sorok {
   position: relative;
@@ -180,7 +188,7 @@
   }
 }
 
-/* ---------- 넓은 웹: 왼쪽 글, 오른쪽 폰 화면 ---------- */
+/* ---------- 넓은 웹: 왼쪽 글, 오른쪽 체험 카드 ---------- */
 @media (min-width: 900px) {
   :global(.web) .page.page {
     padding-top: 32px;

@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode, type TouchEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import Snowfall from "../components/Snowfall";
 import { getWord } from "../lib/data";
+import { isWeb } from "../lib/env";
 import { RefineDemo, WordDemo, WriteDemo } from "./StartDemos";
 import { QUIZ_LENGTH } from "../lib/quiz";
 import { markStarted } from "../lib/storage";
@@ -106,6 +107,13 @@ export default function Start() {
     go(dx < 0 ? step + 1 : step - 1);
   };
 
+  // 웹에서는 마우스로 밀 수 없으니 이전 버튼을 둔다
+  const backButton = isWeb() && step > 0 && (
+    <button type="button" className={ui.buttonGhost} onClick={() => go(step - 1)}>
+      이전
+    </button>
+  );
+
   const startApp = () => {
     markStarted();
     navigate("/", { replace: true, state: { letterPopup: true } });
@@ -152,18 +160,24 @@ export default function Start() {
             <button type="button" className={ui.button} onClick={startQuiz}>
               어휘력 테스트 해 보기
             </button>
-            <button type="button" className={ui.buttonGhost} onClick={startApp}>
-              테스트 없이 시작하기
-            </button>
+            <div className={styles.sub}>
+              {backButton}
+              <button type="button" className={ui.buttonGhost} onClick={startApp}>
+                테스트 없이 시작하기
+              </button>
+            </div>
           </>
         ) : (
           <>
             <button type="button" className={ui.button} onClick={() => go(step + 1)}>
               다음
             </button>
-            <button type="button" className={ui.buttonGhost} onClick={() => go(STEPS.length)}>
-              건너뛰기
-            </button>
+            <div className={styles.sub}>
+              {backButton}
+              <button type="button" className={ui.buttonGhost} onClick={() => go(STEPS.length)}>
+                건너뛰기
+              </button>
+            </div>
           </>
         )}
       </div>

@@ -4,7 +4,7 @@ import { applyReplacement, findVagueMatches, replacementFor } from "../lib/match
 import type { Word } from "../lib/types";
 import styles from "./StartDemos.module.css";
 
-/** 온보딩용 작은 폰 화면. 안에서 직접 눌러 보며 기능을 익힌다 (진짜 기록은 남지 않는다) */
+/** 온보딩용 작은 화면. 토스에서는 폰 모양, 웹에서는 틀 없는 카드로 보인다(css의 .web). 안에서 직접 눌러 보며 기능을 익힌다 (진짜 기록은 남지 않는다) */
 function Phone({ children, hint }: { children: ReactNode; hint: string }) {
   return (
     <figure className={styles.figure}>
