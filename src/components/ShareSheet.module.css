@@ -1,0 +1,34 @@
+.preview {
+  display: grid;
+  place-items: center;
+  max-height: 42vh;
+  margin: 16px 0 4px;
+  overflow: auto;
+  border-radius: var(--radius-s);
+  background: var(--color-surface-sunken);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.loading {
+  margin: 0;
+  padding: 56px 0;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

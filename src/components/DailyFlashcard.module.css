@@ -1,0 +1,192 @@
+﻿/* 오늘의 단어 플래시카드: 날아와 놓이고, 누르면 뒤집힌다 */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(48, 40, 30, 0.36);
+  animation: fade 0.3s ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  height: 360px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  cursor: pointer;
+  perspective: 1000px;
+  animation: fly 0.9s cubic-bezier(0.2, 0.85, 0.3, 1.04) both;
+}
+
+/* 오른쪽 아래에서 빙그르 날아와 살짝 흔들리며 놓인다 */
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate(120px, 260px) rotate(24deg) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-4px, -8px) rotate(-4deg) scale(1.02);
+  }
+  80% {
+    transform: translate(1px, 2px) rotate(1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--color-ivory);
+  box-shadow:
+    0 1px 2px rgba(60, 50, 30, 0.08),
+    0 24px 48px rgba(60, 50, 30, 0.22);
+  color: var(--color-ink);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: var(--color-surface);
+}
+
+.eyebrow {
+  color: var(--color-accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.word {
+  font-family: var(--font-title);
+  font-size: 44px;
+  line-height: 1.25;
+}
+
+.pos {
+  color: var(--color-ink-faint);
+  font-size: 13px;
+}
+
+.tap {
+  position: absolute;
+  bottom: 22px;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+  animation: blink 1.8s ease-in-out 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.meaning {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.example {
+  color: var(--color-ink-sub);
+  font-family: var(--font-title);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  animation: fade 0.4s ease-out 0.7s both;
+}
+
+.write,
+.close {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-m);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.write {
+  background: var(--color-accent-fill);
+  color: var(--color-ink);
+}
+
+.close {
+  background: var(--color-surface);
+  color: var(--color-ink-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .tap,
+  .actions,
+  .backdrop {
+    animation: none;
+  }
+
+  .inner {
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+.letter {
+  margin-top: 12px;
+  padding: 24px 0 8px;
+  animation: arrive 1.2s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 12px 0 20px;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.paragraph {
+  margin: 0 0 16px;
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.sign {
+  margin: 24px 0 0;
+  font-family: var(--font-title);
+  text-align: right;
+}
+
+/* 뜻을 볼 수 있는 사전 단어: 하늘색 바탕 (밑줄은 바꿀 수 있는 말에만) */
+.word {
+  display: inline;
+  margin: 0;
+  padding: 1px 2px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-mark);
+  color: var(--color-ink);
+  font: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.word:active {
+  background: var(--color-accent-fill-pressed);
+}
+
+.changed {
+  margin: 12px 0 0;
+  color: var(--color-accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.doneHint {
+  margin: 4px 0 0;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+  text-align: center;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

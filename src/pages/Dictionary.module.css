@@ -1,0 +1,242 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 0 14px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+}
+
+.search svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--color-ink-faint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.searchRow .search {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-sub);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterButton svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.filterOn {
+  background: var(--color-accent-fill);
+  color: var(--color-accent-ink);
+}
+
+/* 보기: 가벼운 글자 탭 + 밑줄 */
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin: 8px 0 4px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tab {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-ink-faint);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tabOn {
+  border-bottom-color: var(--color-select);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+
+.pickedTag {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheetLabel {
+  margin: 18px 0 10px;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sheetActions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.item {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 16px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item:active {
+  background: var(--color-surface-sunken);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.word {
+  font-family: var(--font-title);
+  font-size: 20px;
+}
+
+.pos {
+  flex: 1;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+}
+
+.meaning {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-ink-sub);
+  font-size: 15px;
+}
+
+.tags {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-ink-faint);
+  font-size: 12px;
+}
+
+/* 간직한 낱말: 형광펜으로 그은 듯 */
+.kept {
+  padding: 0 2px;
+  background: linear-gradient(transparent 52%, var(--color-keep) 52%, var(--color-keep) 92%, transparent 92%);
+}
+
+/* 목록을 내려도 위에 붙어 있는 찾기 막대 */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 calc(-1 * var(--space-page));
+  padding: 10px var(--space-page) 0;
+  background: var(--color-bg);
+}
+
+/* ---------- 넓은 웹: 세 줄로 펼친 사전 ---------- */
+@media (min-width: 900px) {
+  :global(.web) .bar {
+    top: var(--header-height);
+  }
+
+  :global(.web) .searchRow {
+    max-width: 560px;
+  }
+
+  :global(.web) .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  :global(.web) .row {
+    align-items: flex-start;
+  }
+
+  :global(.web) .item {
+    padding: 22px 2px;
+  }
+
+  :global(.web) .item:hover .word {
+    color: var(--color-accent-ink);
+  }
+}

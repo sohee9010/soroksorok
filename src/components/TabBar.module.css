@@ -1,0 +1,92 @@
+﻿.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(248, 244, 236, 0.96);
+  box-shadow: 0 -10px 24px rgba(60, 50, 30, 0.05);
+}
+
+.tab {
+  flex: 1;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch);
+  color: var(--color-ink-faint);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: #c9c4bb; /* 연한 웜그레이 */
+  fill-rule: evenodd;
+}
+
+/* 선택된 탭은 진한 먹색 아이콘 + 굵은 글자로 구분 */
+.active {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.active .icon {
+  fill: #4a463f;
+}
+
+/* ---------- 넓은 웹: 위쪽 메뉴 ---------- */
+.brand,
+.wideOnly {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  :global(.web) .bar {
+    top: 0;
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    height: var(--header-height);
+    padding: 0 max(40px, calc((100% - 1040px) / 2));
+    background: var(--color-bg);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+
+  :global(.web) .brand {
+    display: block;
+    margin-right: auto;
+    font-family: var(--font-title);
+    font-size: 22px;
+    text-decoration: none;
+  }
+
+  :global(.web) .tab {
+    flex: none;
+    flex-direction: row;
+    gap: 6px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 15px;
+  }
+
+  :global(.web) .tab:hover {
+    background: var(--color-accent-soft);
+  }
+
+  :global(.web) .icon {
+    width: 20px;
+    height: 20px;
+  }
+}

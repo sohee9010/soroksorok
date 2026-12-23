@@ -1,0 +1,18 @@
+.meaning {
+  margin: 16px 0 0;
+  font-size: 16px;
+}
+
+.example {
+  margin: 8px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-accent-line);
+  color: var(--color-ink-sub);
+  font-size: 15px;
+}
+
+.actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 20px;
+}

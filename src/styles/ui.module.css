@@ -1,0 +1,163 @@
+﻿/* 여러 화면에서 함께 쓰는 기본 요소 */
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px var(--space-page) calc(var(--tabbar-height) + 32px + env(safe-area-inset-bottom));
+}
+
+.pageNoTab {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px var(--space-page) calc(32px + env(safe-area-inset-bottom));
+}
+
+.title {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 20px;
+  color: var(--color-ink-sub);
+  font-size: 15px;
+}
+
+.sectionTitle {
+  margin: 36px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 주요 버튼: 옅은 하늘색 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  width: 100%;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-accent-fill);
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:active {
+  background: var(--color-accent-fill-pressed);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 보조 버튼: 더 연한 아이보리 (주요 버튼과 같은 계열) */
+.buttonSoft {
+  composes: button;
+  background: var(--color-accent-soft);
+}
+
+.buttonSoft:active {
+  background: var(--color-accent-fill);
+}
+
+.buttonGhost {
+  composes: button;
+  background: transparent;
+  color: var(--color-ink-sub);
+  font-weight: 500;
+}
+
+.buttonGhost:active {
+  background: var(--color-surface-sunken);
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-accent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.empty {
+  padding: 40px 20px;
+  color: var(--color-ink-sub);
+  text-align: center;
+  font-size: 15px;
+}
+
+.empty strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-ink);
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.card {
+  display: block;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-decoration: none;
+}
+
+/* ---------- 넓은 웹 ---------- */
+@media (min-width: 900px) {
+  :global(.web) .page {
+    max-width: 1120px;
+    padding-top: calc(var(--header-height) + 48px);
+    padding-bottom: 80px;
+  }
+
+  :global(.web) .pageNoTab {
+    max-width: 680px;
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 80px;
+  }
+
+  :global(.web) .title {
+    font-size: 32px;
+  }
+
+  :global(.web) .lead {
+    font-size: 17px;
+  }
+
+  :global(.web) .button:hover:not(:disabled) {
+    background: var(--color-accent-fill-pressed);
+  }
+
+  :global(.web) .buttonGhost:hover:not(:disabled) {
+    background: var(--color-surface-sunken);
+  }
+}

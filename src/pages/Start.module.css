@@ -1,0 +1,249 @@
+.page {
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.dot,
+.dotOn {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+  transition: width 0.3s ease;
+}
+
+.dotOn {
+  width: 18px;
+  background: var(--color-accent-ink);
+}
+
+.wrap {
+  flex: 1;
+  padding: 16px 4px 0;
+  text-align: center;
+  animation: arrive 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+/* 밀어서 넘길 때: 다음 장은 오른쪽에서, 이전 장은 왼쪽에서 */
+.next {
+  animation: fromRight 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.back {
+  animation: fromLeft 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes fromRight {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes fromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.lead {
+  margin: 18px 0 0;
+  color: var(--color-ink-sub);
+  font-size: 16px;
+  word-break: keep-all;
+}
+
+.meta {
+  margin: 24px 0 0;
+  color: var(--color-ink-faint);
+  font-size: 14px;
+}
+
+.demo {
+  margin-top: 22px;
+}
+
+.actions {
+  display: grid;
+  gap: 4px;
+  padding-top: 20px;
+}
+
+/* 제목 속 '소록소록' + 뜻 물음표 */
+.sorok {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.q {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  /* 손가락으로 누르기 쉽게 보이지 않는 여백 */
+  box-shadow: 0 0 0 12px transparent;
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  width: 220px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px rgba(60, 50, 30, 0.14);
+  color: var(--color-ink-sub);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  word-break: keep-all;
+  transform: translateX(-50%);
+  animation: pop 0.25s ease both;
+}
+
+.bubble strong {
+  color: var(--color-ink);
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--color-surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next,
+  .back {
+    animation: none;
+  }
+}
+
+/* ---------- 넓은 웹: 왼쪽 글, 오른쪽 폰 화면 ---------- */
+@media (min-width: 900px) {
+  :global(.web) .page.page {
+    padding-top: 32px;
+  }
+
+  :global(.web) .title {
+    font-size: 44px;
+  }
+
+  :global(.web) .lead {
+    font-size: 18px;
+  }
+
+  /* 마지막 장(테스트 안내)은 가운데 한 줄 */
+  :global(.web) .page:not(.split) {
+    justify-content: center;
+  }
+
+  :global(.web) .page:not(.split) .wrap {
+    flex: none;
+    padding-top: 40px;
+  }
+
+  :global(.web) .split.split {
+    position: relative;
+    max-width: 1040px;
+    height: max(100vh, 680px);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  :global(.web) .split .dots {
+    position: absolute;
+    top: 40px;
+    left: var(--space-page);
+  }
+
+  :global(.web) .split .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 48px;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* 제목은 화면 가운데 선 위, 설명과 버튼은 그 아래 */
+  :global(.web) .split .title {
+    align-self: end;
+  }
+
+  :global(.web) .split .demo {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+  }
+
+  :global(.web) .split .actions {
+    position: absolute;
+    top: calc(50% + 116px);
+    left: var(--space-page);
+    width: 320px;
+    padding: 0;
+  }
+}

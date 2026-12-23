@@ -1,0 +1,108 @@
+﻿.list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 꾹 눌렀을 때 ---------- */
+
+.preview {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(60, 50, 30, 0.06),
+    0 8px 20px rgba(60, 50, 30, 0.07);
+}
+
+.previewMeta {
+  margin: 0;
+  color: var(--color-ink-faint);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.previewText {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  margin: 6px 0 0;
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.previewPen {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 4px 14px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tile:active {
+  background: var(--color-line);
+}
+
+.tile svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.remove {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-delete-bg);
+  color: var(--color-delete);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove:active {
+  background: var(--color-delete-bg-pressed);
+}
+.tile svg.tileOn {
+  fill: var(--color-pin);
+  stroke: var(--color-pin);
+}
+
+/* 넓은 웹: 자리가 되는 만큼 옆으로 놓는다 */
+@media (min-width: 900px) {
+  :global(.web) .list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+}

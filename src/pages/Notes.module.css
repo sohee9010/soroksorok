@@ -1,0 +1,167 @@
+﻿.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.head > h1 {
+  margin-bottom: 0;
+}
+
+.write {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--color-select);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.write:active {
+  transform: scale(0.97);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-bottom: 12px;
+  padding: 0 14px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+}
+
+.search svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: var(--color-ink-faint);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.search input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 8px;
+  text-align: center;
+}
+
+.blank {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  width: 112px;
+  height: 140px;
+  margin-bottom: 22px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: #fbf6ea;
+  box-shadow: 0 1px 2px rgba(60, 50, 30, 0.08), 0 8px 20px rgba(60, 50, 30, 0.08);
+  transform: rotate(-3deg);
+}
+
+.blank span {
+  display: block;
+  height: 1px;
+  background: #e8dcc2;
+}
+
+.emptyTitle {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.emptyText {
+  margin: 6px 0 20px;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+}
+
+.emptyButton {
+  min-width: 180px;
+}
+
+.hint {
+  margin: 0 0 4px;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+}
+
+.month {
+  margin: 24px 0 8px;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin-top: 32px;
+  padding: 14px 18px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+  color: inherit;
+  text-decoration: none;
+}
+
+.welcomeMark {
+  font-size: 22px;
+  color: var(--color-accent-ink);
+}
+
+.welcomeTitle {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 16px;
+}
+
+.welcomeSub {
+  display: block;
+  color: var(--color-ink-sub);
+  font-size: 13px;
+}
+
+/* ---------- 넓은 웹 ---------- */
+@media (min-width: 900px) {
+  :global(.web) .search {
+    max-width: 560px;
+  }
+
+  :global(.web) .emptyButton {
+    width: 220px;
+  }
+
+  :global(.web) .welcome {
+    max-width: 420px;
+  }
+}

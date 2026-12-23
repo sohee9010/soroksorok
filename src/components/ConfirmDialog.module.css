@@ -1,0 +1,15 @@
+﻿.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.danger {
+  background: var(--color-delete);
+  color: #ffffff;
+}
+
+.danger:active {
+  background: #9e4a3e;
+}

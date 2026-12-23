@@ -1,0 +1,51 @@
+﻿.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compact {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-faint);
+  cursor: pointer;
+}
+
+.compact:active,
+.button:active {
+  background: var(--color-line);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.on {
+  color: var(--color-ink);
+}
+
+/* 간직한 상태: 먹색 바탕에 흰 글씨로 확실히 */
+.button.on {
+  background: var(--color-select);
+  color: #ffffff;
+}

@@ -1,0 +1,97 @@
+﻿.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(48, 40, 30, 0.32);
+  animation: fade 0.2s ease-out both;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 10px var(--space-page) calc(20px + env(safe-area-inset-bottom));
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
+  animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.dialog {
+  position: relative;
+  align-self: center;
+  width: calc(100% - 48px);
+  max-width: 360px;
+  padding: 24px 20px 16px;
+  border-radius: var(--radius-l);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
+  animation: fade 0.2s ease-out both;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+
+.title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.description {
+  margin-top: 6px;
+  color: var(--color-ink-sub);
+  font-size: 15px;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 넓은 웹: 아래에서 올라오는 창 대신 가운데 창 */
+@media (min-width: 900px) {
+  :global(.web) .root {
+    align-items: center;
+  }
+
+  :global(.web) .sheet {
+    max-width: 520px;
+    padding: 28px 28px 24px;
+    border-radius: var(--radius-l);
+    animation: fade 0.2s ease-out both;
+  }
+
+  :global(.web) .handle {
+    display: none;
+  }
+}

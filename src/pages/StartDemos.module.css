@@ -1,0 +1,496 @@
+/* 온보딩 속 작은 폰: 얇은 베젤, 카메라 섬, 옆 버튼, 홈 막대 */
+
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone {
+  position: relative;
+  width: 186px;
+  height: 372px;
+  padding: 7px;
+  border-radius: 42px;
+  background: #3a342d;
+  box-shadow:
+    inset 0 0 0 1.5px #57504a,
+    0 2px 4px rgba(60, 50, 30, 0.12),
+    0 22px 44px rgba(60, 50, 30, 0.18);
+  animation: rise 0.7s cubic-bezier(0.22, 0.9, 0.3, 1) both 0.1s;
+}
+
+/* 옆 버튼 (왼쪽 음량, 오른쪽 전원) */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #3a342d;
+}
+
+.phone::before {
+  left: -3px;
+  top: 96px;
+  height: 48px;
+  box-shadow: 0 60px 0 #3a342d;
+}
+
+.phone::after {
+  right: -3px;
+  top: 120px;
+  height: 64px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 35px;
+  background: var(--color-bg);
+  text-align: left;
+}
+
+.status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 4px 18px 0 22px;
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.island {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 62px;
+  height: 18px;
+  border-radius: 10px;
+  background: #1f1b17;
+  transform: translateX(-50%);
+}
+
+
+.app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 22px;
+}
+
+.homeBar {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 70px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(43, 41, 37, 0.35);
+  transform: translateX(-50%);
+}
+
+.hint {
+  margin-top: 14px;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-ink-sub);
+  font-size: 11px;
+  font-weight: 600;
+}
+/* ---------- 1. 오늘의 단어 ---------- */
+
+.wordCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 16px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-ivory);
+  box-shadow: 0 4px 14px rgba(60, 50, 30, 0.06);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.wordCard:active {
+  transform: scale(0.97);
+}
+
+.flake {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(170, 150, 120, 0.35);
+  animation: fall 3.2s linear infinite;
+}
+
+@keyframes fall {
+  from {
+    opacity: 0;
+    transform: translate(-30px, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(20px, 120px);
+  }
+}
+
+.word {
+  font-family: var(--font-title);
+  font-size: 30px;
+  animation: drop 1s cubic-bezier(0.22, 0.9, 0.3, 1) both 0.3s;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.meaning {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--color-ink-sub);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  transition:
+    max-height 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.wordOpen .meaning {
+  max-height: 60px;
+  opacity: 1;
+}
+
+/* 눌러 보라는 동그라미 */
+.tap {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(115, 90, 44, 0.18);
+  animation: tap 1.6s ease-out infinite;
+}
+
+@keyframes tap {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.fakeButton {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  border-radius: 8px;
+  background: var(--color-accent-fill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- 2. 양식 ---------- */
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.type {
+  min-height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-sub);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.typeOn {
+  background: var(--color-select);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.paper {
+  flex: 1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #fbf6ea;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    #eadfc6 27px,
+    #eadfc6 28px
+  );
+  box-shadow: 0 4px 14px rgba(60, 50, 30, 0.06);
+  font-family: var(--font-title);
+  font-size: 14px;
+  line-height: 28px;
+  white-space: pre-wrap;
+}
+
+.paperPoem {
+  text-align: center;
+}
+
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--color-select);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 3. 마음사전 이용하기 ---------- */
+
+.sentence {
+  padding: 14px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: var(--font-title);
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.vague {
+  padding: 0 2px;
+  border: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--vague-fill, var(--color-vague)), var(--vague-fill, var(--color-vague))) left 0 top 4px / 100% calc(100% - 4px) no-repeat;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pulse {
+  animation: glow 1.6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    --vague-fill: var(--color-vague-pressed);
+  }
+}
+
+/* 바꾼 뒤에도 바꾸기 전과 같은 형광펜 모양 (밑줄 없이 바탕만, 색으로 구분) */
+/* 바꾼 낱말: 실제 글쓰기처럼 칠하지 않고, 살짝 떠오르기만 한다 */
+.swapped {
+  display: inline-block;
+  animation: pop 0.4s ease both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* 실제 앱의 낱말 고르기 창을 작게 */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: rgba(48, 40, 30, 0.32);
+  cursor: pointer;
+  animation: fade 0.2s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px 20px;
+  border-radius: 18px 18px 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sheet);
+  animation: up 0.3s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.grabber {
+  justify-self: center;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 4px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+
+.sheetTitle {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.option {
+  display: grid;
+  gap: 1px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:active {
+  background: var(--color-accent-fill);
+}
+
+.optionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.optionWord {
+  font-family: var(--font-title);
+  font-size: 14px;
+}
+
+.optionPreview {
+  color: var(--color-ink-faint);
+  font-size: 10px;
+}
+
+.optionMeaning {
+  overflow: hidden;
+  color: var(--color-ink-sub);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 실제 앱처럼 바꾼 뒤 아래에 잠깐 뜨는 알림 */
+.toast {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 11px;
+  animation: pop 0.3s ease both;
+}
+
+.again {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-surface-sunken);
+  color: var(--color-ink-sub);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .word,
+  .flake,
+  .tap,
+  .pulse,
+  .swapped,
+  .sheet,
+  .dim,
+  .toast,
+  .caret {
+    animation: none;
+  }
+}

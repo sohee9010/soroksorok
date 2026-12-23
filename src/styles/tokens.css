@@ -1,0 +1,82 @@
+/*
+ * 소록 디자인 토큰 — 라이트 모드 전용
+ * 컨셉: 눈이 소록소록 내리는 날. 따뜻한 미색 바탕에 흰 종이·모래색을 얹고, 아이보리를 포인트로 쓴다. 쿨톤(하늘색)은 쓰지 않는다. 쓴 낱말은 버터빛, 간직한 낱말은 밀크티.
+ * 글자 색은 모두 배경 대비 4.5:1 이상.
+ */
+:root {
+  color-scheme: light only;
+
+  /* 바탕 */
+  --color-bg: #f8f4ec; /* 따뜻한 미색 바탕 (너무 누렇지도, 너무 하얗지도 않게) */
+  --color-surface: #fffdf9; /* 흰 종이 */
+  --color-ivory: #fcf8f0; /* 단어 카드·편지지 */
+  --color-surface-sunken: #efe9de; /* 연한 모래색 */
+  --color-line: #e5ddcf;
+
+  /* 글자 */
+  --color-ink: #2b2925;
+  --color-ink-sub: #5c5850;
+  --color-ink-faint: #6b665e;
+
+  /* 포인트: 아이보리 */
+  --color-accent-soft: #f2e9d9;
+  --color-accent-fill: #f0e5cf;
+  --color-accent-fill-pressed: #e6d6b8;
+  --color-accent-line: #dccaa8;
+  --color-accent-ink: #735a2c; /* 아이보리 위 글자 */
+  --color-sky-wash: #f4ecdd;
+
+  /* 오늘의 단어 강조 */
+  --color-mark: #f2e4bc; /* 버터빛 */
+  --color-mark-line: #d9c07a; /* 금빛 밑줄 */
+
+  /* 뭉뚱그린 말 표시: 진한 버터 바탕 */
+  --color-vague: #fbf2dc;
+  --color-vague-pressed: #f7ecd2;
+
+  /* 간직한 낱말 형광펜: 밀크티 */
+  --color-keep: #e8d6bd;
+
+  /* 고정한 기록 책갈피 */
+  --color-pin: #d38e7c;
+
+  /* 고른 칩·탭: 먹색보다 부드러운 코코아색 (흰 글자 대비 4.5:1 이상) */
+  --color-select: #806c56;
+
+  --color-danger: #a5403f;
+  --color-danger-soft: #faefed;
+
+  /* 기록 지울게요: 연하고 따뜻한 레드 글자 + 베이지 바탕 (대비 4.5:1 이상) */
+  --color-delete: #b4574a;
+  --color-delete-bg: #f2e8da;
+  --color-delete-bg-pressed: #eadbc7;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR",
+    "Malgun Gothic", system-ui, sans-serif;
+  --font-title: "Gowun Batang", "Nanum Myeongjo", "AppleMyungjo", serif;
+
+  --radius-s: 8px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+
+  --shadow-sheet: 0 -6px 24px rgba(60, 50, 30, 0.08);
+
+  --space-page: 20px;
+  --tabbar-height: 64px;
+  --touch: 44px;
+}
+
+/* 뭉뚱그린 말 바탕색: 부드럽게 깜빡이도록 색으로 등록 */
+@property --vague-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fbf2dc;
+}
+
+/* 넓은 웹 화면 */
+@media (min-width: 900px) {
+  :root.web {
+    --space-page: 40px;
+    --header-height: 72px;
+  }
+}

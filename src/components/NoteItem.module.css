@@ -1,0 +1,175 @@
+/* 기록 한 장: 고른 종이 색과 글씨체 그대로 작은 종이처럼 */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(60, 50, 30, 0.06),
+    0 6px 18px rgba(60, 50, 30, 0.06);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.item:active {
+  transform: scale(0.985);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink-faint);
+  font-size: 12px;
+}
+
+.type {
+  color: var(--color-ink-sub);
+  font-weight: 700;
+}
+
+.type::after {
+  content: "·";
+  margin-left: 8px;
+  color: var(--color-ink-faint);
+  font-weight: 400;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.title {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.to {
+  font-size: 15px;
+}
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.from {
+  align-self: flex-end;
+}
+
+.poem {
+  text-align: center;
+}
+
+.poem .excerpt {
+  -webkit-line-clamp: 4;
+}
+
+.pen {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.pen .title {
+  font-size: 24px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(42, 46, 51, 0.06);
+  color: var(--color-ink-sub);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* 고정한 기록: 오른쪽 위에 꽂힌 책갈피 */
+.ribbon {
+  position: absolute;
+  top: -4px;
+  right: 18px;
+  width: 14px;
+  height: 28px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-pin);
+  box-shadow: 0 2px 4px rgba(60, 50, 30, 0.15);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+.item {
+  position: relative;
+}
+
+/* 편지지 (기본): 아래가 살짝 들린 종이, 글 밑에 점선 */
+.letter {
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(60, 50, 30, 0.09);
+}
+
+.letter::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 6%;
+  right: 6%;
+  height: 12px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(60, 50, 30, 0.16), transparent 100%);
+  pointer-events: none;
+}
+
+.letter .paper {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--paper-line);
+}
+
+/* 줄 공책: 가로줄 + 왼쪽 분홍 세로줄. 글줄을 28px 줄에 맞춘다 */
+.ruled {
+  gap: 0;
+  padding: 4px 18px 10px 34px;
+  border-radius: 2px;
+  background-image:
+    linear-gradient(#e9c7bb, #e9c7bb),
+    repeating-linear-gradient(transparent 0 27px, var(--paper-line) 27px 28px) !important;
+  background-size: 1px 100%, 100% 28px !important;
+  background-position: 20px 0, 0 4px !important;
+  background-repeat: no-repeat, repeat !important;
+  box-shadow:
+    0 1px 1px rgba(60, 50, 30, 0.08),
+    0 4px 10px rgba(60, 50, 30, 0.06);
+}
+
+.ruled .paper,
+.ruled .title,
+.ruled .to,
+.ruled .from,
+.ruled .pen,
+.ruled .pen .title {
+  gap: 0;
+  line-height: 28px;
+}
+
+.ruled .meta {
+  line-height: 28px;
+}
+
+.ruled .chips {
+  margin: 2px 0 0;
+}

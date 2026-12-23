@@ -1,0 +1,22 @@
+.vague {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--vague-fill, var(--color-vague)), var(--vague-fill, var(--color-vague))) left 0 top 4px / 100% calc(100% - 4px) no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  cursor: pointer;
+  /* 글자 높이보다 넓게 눌리도록 */
+  box-shadow: 0 0 0 4px transparent;
+}
+
+.vague:active {
+  --vague-fill: var(--color-vague-pressed);
+}

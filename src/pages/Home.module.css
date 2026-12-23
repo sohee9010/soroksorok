@@ -1,0 +1,224 @@
+.letter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin: 4px 0 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-m);
+  background: var(--color-sky-wash);
+  color: inherit;
+  text-decoration: none;
+  animation: arrive 1s ease-out both;
+}
+
+.letter:active {
+  background: var(--color-accent-soft);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.letterMark {
+  font-size: 24px;
+  color: var(--color-accent-ink);
+}
+
+.letterTitle {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 16px;
+}
+
+.letterSub {
+  display: block;
+  color: var(--color-ink-sub);
+  font-size: 13px;
+}
+
+.date {
+  margin: 0;
+  color: var(--color-ink-sub);
+  font-size: 14px;
+}
+
+.used {
+  margin: 16px 0 0;
+}
+
+.cta {
+  margin-top: 24px;
+}
+
+.prompt {
+  margin: 0 0 12px;
+  color: var(--color-ink-sub);
+  font-size: 15px;
+  text-align: center;
+}
+
+.quiz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  margin-top: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-m);
+  background: var(--color-surface-sunken);
+  color: inherit;
+  text-decoration: none;
+}
+
+.quizLabel {
+  display: block;
+  color: var(--color-ink-sub);
+  font-size: 12px;
+}
+
+.quizValue {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 16px;
+}
+
+.quizGo {
+  flex: none;
+  color: var(--color-accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.envelope {
+  margin: 20px 0 4px;
+  color: var(--color-accent-ink);
+  font-size: 44px;
+  text-align: center;
+  animation: float 2.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.popupActions {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.more {
+  margin-top: 8px;
+}
+
+/* 오늘의 단어 앞뒤 구분선: 가는 선 가운데 작은 점 하나 */
+.divider {
+  position: relative;
+  height: 1px;
+  margin: 24px 0;
+  background: var(--color-line);
+}
+
+.divider span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent-line);
+  box-shadow: 0 0 0 6px var(--color-bg);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- 넓은 웹: 왼쪽 오늘의 단어, 오른쪽 어휘력·최근 기록 ---------- */
+@media (min-width: 900px) {
+  :global(.web) .home.home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 72px;
+    align-items: start;
+    padding-top: calc(var(--header-height) + 28px);
+  }
+
+  :global(.web) .letter {
+    grid-column: 1 / -1;
+    margin-bottom: 28px;
+  }
+
+  :global(.web) .today {
+    grid-column: 1;
+  }
+
+  :global(.web) .side {
+    grid-column: 2;
+  }
+
+  :global(.web) .sideDivider {
+    display: none;
+  }
+
+  :global(.web) .today article {
+    padding: 36px 44px 44px;
+    border-radius: var(--radius-l);
+    background: var(--color-surface);
+    box-shadow:
+      0 1px 2px rgba(60, 50, 30, 0.05),
+      0 16px 40px rgba(60, 50, 30, 0.07);
+  }
+
+  :global(.web) .today article h2 {
+    font-size: 56px;
+  }
+
+  /* 버튼까지 첫 화면에 들어오도록 소개는 한 줄로 */
+  :global(.web) .today .divider,
+  :global(.web) .today > p br {
+    display: none;
+  }
+
+  :global(.web) .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  :global(.web) .prompt {
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  :global(.web) .cta a {
+    flex: none;
+    width: 220px;
+  }
+
+  :global(.web) .quiz {
+    padding: 20px 22px;
+  }
+
+  :global(.web) .quiz:hover {
+    background: var(--color-accent-soft);
+  }
+}
