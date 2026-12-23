@@ -516,7 +516,8 @@
 
   :global(.web) .editor > *,
   :global(.web) .readView {
-    min-height: calc(var(--line) * 13);
+    /* 종이 아래 도구까지 한 화면에 들어오게 창 높이에 맞춘다 */
+    min-height: clamp(var(--line) * 6, 100vh - 470px, var(--line) * 13);
   }
 
   :global(.web) .bottom {

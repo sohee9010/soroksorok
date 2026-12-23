@@ -240,3 +240,20 @@
     color: var(--color-accent-ink);
   }
 }
+
+.source {
+  margin: 40px 0 0;
+  color: var(--color-ink-faint);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .filterButton:hover {
+    background: var(--color-accent-soft);
+  }
+
+  :global(.web) .tab:hover {
+    color: var(--color-ink);
+  }
+}

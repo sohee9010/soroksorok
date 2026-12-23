@@ -4,6 +4,7 @@ import { copyText } from "../lib/clipboard";
 import { noteAsText } from "../lib/share";
 import { deleteNote, saveNote, setPinned } from "../lib/storage";
 import { formatDate } from "../lib/date";
+import { isWeb } from "../lib/env";
 import { fontOf, noteTypeLabel, paperOf, type Note } from "../lib/types";
 import ConfirmDialog from "./ConfirmDialog";
 import NoteItem from "./NoteItem";
@@ -18,7 +19,7 @@ interface Props {
   onChange: () => void;
 }
 
-/** 기록 목록. 한 장을 꾹 누르면 고치기·전달하기·복사·고정·지우기 메뉴가 뜬다 */
+/** 기록 목록. 한 장을 꾹 누르면(웹에서는 ⋯ 버튼) 고치기·전달하기·복사·고정·지우기 메뉴가 뜬다 */
 export default function NoteList({ notes, onChange }: Props) {
   const navigate = useNavigate();
   const [menu, setMenu] = useState<Note | null>(null);
@@ -32,8 +33,23 @@ export default function NoteList({ notes, onChange }: Props) {
     <>
       <ul className={styles.list}>
         {notes.map((n) => (
-          <li key={n.id}>
-            <NoteItem note={n} onLongPress={setMenu} />
+          <li key={n.id} className={styles.row}>
+            <NoteItem note={n} onLongPress={isWeb() ? undefined : setMenu} />
+            {isWeb() && (
+              <button
+                type="button"
+                className={styles.more}
+                aria-label={`${n.title.trim() || `${formatDate(n.date)} ${label(n)}`} 메뉴 열기`}
+                aria-haspopup="dialog"
+                onClick={() => setMenu(n)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="6" cy="12" r="1.7" />
+                  <circle cx="12" cy="12" r="1.7" />
+                  <circle cx="18" cy="12" r="1.7" />
+                </svg>
+              </button>
+            )}
           </li>
         ))}
       </ul>

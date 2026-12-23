@@ -173,3 +173,18 @@
 .ruled .chips {
   margin: 2px 0 0;
 }
+
+/* 웹: 메뉴 버튼과 겹치지 않게 */
+:global(.web) .ribbon {
+  right: 48px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .item:hover {
+    transform: translateY(-2px);
+  }
+}
+
+:global(.web) .pen .to {
+  font-size: 20px;
+}

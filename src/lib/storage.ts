@@ -220,6 +220,18 @@ export async function initStorage(next: StorageBackend): Promise<void> {
   if (!local) for (const k of ALL_KEYS) lsRemove(k);
 }
 
+/**
+ * 웹에서 탭을 여러 개 열었을 때: 다른 탭이 저장한 값을 이 탭의 메모리에도 넣는다.
+ * 그러지 않으면 이 탭이 다음에 저장할 때 다른 탭에서 쓴 기록을 덮어쓴다.
+ */
+export function syncAcrossTabs(): void {
+  window.addEventListener("storage", (e) => {
+    if (backend.name !== "local") return;
+    if (e.key === null) ALL_KEYS.forEach((k) => mem.set(k, null));
+    else if ((ALL_KEYS as string[]).includes(e.key)) mem.set(e.key, e.newValue);
+  });
+}
+
 /* ---------- 기록 ---------- */
 
 /** 예전 버전에서 쓴 기록에는 없는 칸(보내는 사람, 글씨체, 종이)을 채운다 */

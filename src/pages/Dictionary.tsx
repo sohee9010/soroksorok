@@ -5,6 +5,7 @@ import KeepButton from "../components/KeepButton";
 import Overlay from "../components/Overlay";
 import UsedMark from "../components/UsedMark";
 import { WORDS } from "../lib/data";
+import { isWeb } from "../lib/env";
 import { keptWordIds, loadWordUsage } from "../lib/storage";
 import { EMOTIONS, emotionLabel, type Emotion } from "../lib/types";
 import ui from "../styles/ui.module.css";
@@ -196,6 +197,7 @@ export default function Dictionary() {
           })}
         </ul>
       )}
+      {isWeb() && <p className={styles.source}>낱말 풀이는 국립국어원 표준국어대사전을 바탕으로 했어요.</p>}
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import TabBar from "./components/TabBar";
+import { getWord } from "./lib/data";
 import { isWeb } from "./lib/env";
 import { getNote, isStarted } from "./lib/storage";
 import Home from "./pages/Home";
@@ -11,6 +12,16 @@ import WordDetail from "./pages/WordDetail";
 import Welcome from "./pages/Welcome";
 import Start from "./pages/Start";
 import Quiz from "./pages/Quiz";
+
+/** 웹 브라우저 탭에 보일 이름 */
+function pageTitle(pathname: string): string {
+  if (pathname === "/dictionary") return "마음사전 · 소록소록";
+  if (pathname === "/notes") return "소중한 기록 · 소록소록";
+  if (pathname === "/quiz") return "우리말 어휘력 테스트 · 소록소록";
+  if (pathname.startsWith("/note/")) return "기록 쓰기 · 소록소록";
+  const word = pathname.startsWith("/word/") ? getWord(pathname.slice("/word/".length)) : undefined;
+  return word ? `${word.word} · 소록소록` : "소록소록 — 하루 한 단어, 감정 기록";
+}
 
 /** 처음 온 사람은 시작 화면(어휘력 테스트 안내)으로 */
 function FirstRun() {
@@ -30,6 +41,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (isWeb()) document.title = pageTitle(pathname);
   }, [pathname]);
 
   return (

@@ -6,9 +6,9 @@ import "@fontsource/gowun-dodum/400.css";
 import "@fontsource/nanum-pen-script/400.css";
 import "./styles/global.css";
 import App from "./App";
-import { markWeb } from "./lib/env";
+import { isWeb, markWeb } from "./lib/env";
 import { pickBackend } from "./lib/sdk-storage";
-import { initStorage, localBackend } from "./lib/storage";
+import { initStorage, localBackend, syncAcrossTabs } from "./lib/storage";
 
 async function boot() {
   markWeb();
@@ -17,6 +17,7 @@ async function boot() {
   } catch {
     await initStorage(localBackend).catch(() => undefined);
   }
+  if (isWeb()) syncAcrossTabs();
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <HashRouter>

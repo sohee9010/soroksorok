@@ -8,6 +8,7 @@ import AppInfo from "../components/AppInfo";
 import DailyFlashcard from "../components/DailyFlashcard";
 import WordCard from "../components/WordCard";
 import { formatDate, todayKey } from "../lib/date";
+import { isWeb } from "../lib/env";
 import { tierFor } from "../lib/quiz";
 import {
   getQuizResult,
@@ -72,8 +73,8 @@ export default function Home() {
 
       <div className={styles.today}>
       <p className={styles.date}>{formatDate(today)}</p>
-      <h1 className={ui.title}>소록소록</h1>
-      <p className={ui.lead}>
+      <h1 className={`${ui.title} ${styles.name}`}>소록소록</h1>
+      <p className={`${ui.lead} ${styles.lead}`}>
         소소하고 소중한 기록,{" "}
         <br />
         오늘의 마음에 이름을 붙여 봐요.
@@ -131,7 +132,7 @@ export default function Home() {
         </Link>
       )}
 
-      <AppInfo />
+      {!isWeb() && <AppInfo />}
       </div>
 
       {letterPopup && (

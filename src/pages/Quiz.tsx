@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { buildQuiz, shortMeaning, tierFor } from "../lib/quiz";
 import ConfirmDialog from "../components/ConfirmDialog";
 import Toast from "../components/Toast";
@@ -13,6 +13,7 @@ const DONT_KNOW = -1;
 
 export default function Quiz() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [questions, setQuestions] = useState(() => buildQuiz());
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -67,7 +68,8 @@ export default function Quiz() {
     if (!isStarted()) {
       markStarted();
       finish();
-    } else navigate(-1);
+    } else if (location.key !== "default") navigate(-1);
+    else navigate("/", { replace: true }); // 공유 링크로 바로 들어와서 돌아갈 곳이 없을 때
   };
   const askToQuit = () => (answers.length > 0 || chosen !== null ? setAskQuit(true) : quit());
 

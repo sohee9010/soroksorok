@@ -96,7 +96,7 @@ export default function Notes() {
             />
           </label>
           <CategoryFilter label="양식으로 골라 보기" value={filter} options={options} onChange={setFilter} />
-          <p className={styles.hint}>{isWeb() ? "기록을 꾹 누르거나 오른쪽 클릭하면" : "기록을 꾹 누르면"} 전달하거나 지울 수 있어요.</p>
+          {!isWeb() && <p className={styles.hint}>기록을 꾹 누르면 전달하거나 지울 수 있어요.</p>}
           {pinned.length > 0 && (
             <section aria-label="고정한 기록">
               <h2 className={styles.month}>고정한 기록</h2>

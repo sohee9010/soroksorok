@@ -10,6 +10,7 @@ import Toast from "../components/Toast";
 import VagueHighlight from "../components/VagueHighlight";
 import { VAGUE_EXPRESSIONS, getVague, getWord } from "../lib/data";
 import { formatDate, todayKey } from "../lib/date";
+import { isWeb } from "../lib/env";
 import { applyReplacement, findVagueMatches, findWordOccurrences, type VagueMatch } from "../lib/matcher";
 import { deleteNote, emptyNote, getNote, newNoteId, noteText, saveNote, wordsUsedIn } from "../lib/storage";
 import { promptForDate, wordForDate } from "../lib/today-word";
@@ -538,11 +539,11 @@ function saveLabel(s: SaveState): string {
     case "pending":
       return "저장 중…";
     case "saved":
-      return "✓ 기기에 저장됨";
+      return isWeb() ? "✓ 저장됨" : "✓ 기기에 저장됨";
     case "error":
       return "저장하지 못했어요. 저장 공간을 확인해 주세요.";
     default:
-      return "쓰면 자동으로 저장돼요";
+      return isWeb() ? "쓰면 이 브라우저에 자동으로 저장돼요" : "쓰면 자동으로 저장돼요";
   }
 }
 

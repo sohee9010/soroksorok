@@ -106,3 +106,41 @@
     align-items: start;
   }
 }
+
+/* 웹: 기록마다 오른쪽 위 메뉴 버튼 */
+.row {
+  position: relative;
+}
+
+.more {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-faint);
+  cursor: pointer;
+}
+
+.more svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more:hover {
+    background: rgba(60, 50, 30, 0.08);
+    color: var(--color-ink);
+  }
+
+  :global(.web) .tile:hover {
+    background: var(--color-accent-soft);
+  }
+}

@@ -141,7 +141,7 @@
 
   :global(.web) .pageNoTab {
     max-width: 680px;
-    padding-top: calc(var(--header-height) + 40px);
+    padding-top: calc(var(--header-height) + 24px);
     padding-bottom: 80px;
   }
 

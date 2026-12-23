@@ -222,3 +222,36 @@
     background: var(--color-accent-soft);
   }
 }
+
+/* 넓은 웹에서는 위쪽 메뉴에 이름이 있으니, 소개 한 줄을 제목처럼 보여 준다 */
+@media (min-width: 900px) {
+  :global(.web) .home .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  :global(.web) .home .lead {
+    margin: 6px 0 24px;
+    color: var(--color-ink);
+    font-family: var(--font-title);
+    font-size: 26px;
+    line-height: 1.45;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .letter:hover {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* 한 줄에 다 안 들어가는 너비에서는 쉼표 뒤에서 줄을 바꾼다 */
+@media (min-width: 900px) and (max-width: 1150px) {
+  :global(.web) .home .lead br {
+    display: inline;
+  }
+}

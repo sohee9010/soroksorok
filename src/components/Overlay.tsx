@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { isWeb } from "../lib/env";
 import styles from "./Overlay.module.css";
 
 interface Props {
@@ -52,6 +53,14 @@ export default function Overlay({ title, description, variant, onClose, children
         </h2>
         {description && <div className={styles.description}>{description}</div>}
         {children}
+        {/* 웹: 창 오른쪽 위 닫기. 열 때 초점은 첫 버튼(내용)에 두려고 맨 뒤에 놓는다 */}
+        {variant === "sheet" && isWeb() && (
+          <button type="button" className={styles.close} aria-label="창 닫기" onClick={onClose}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        )}
       </div>
     </div>,
     document.body,
