@@ -55,6 +55,18 @@ describe("웹 버전", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("창이 떠 있으면 Tab이 창 안에서 돈다", async () => {
+    await saveNote(note("a", "첫 글"));
+    renderAt("/notes");
+    fireEvent.click(screen.getByRole("button", { name: "첫 글 메뉴 열기" }));
+    const close = screen.getByRole("button", { name: "창 닫기" });
+    close.focus();
+    fireEvent.keyDown(close, { key: "Tab" });
+    expect(document.activeElement?.textContent).toBe("고치기");
+    fireEvent.keyDown(document.activeElement!, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(close);
+  });
+
   it("공유 링크로 바로 들어온 테스트에서 그만두면 홈으로 간다", () => {
     renderAt("/quiz");
     fireEvent.click(screen.getByRole("button", { name: "그만할게요" }));

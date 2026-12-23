@@ -1,6 +1,8 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+import { isWeb } from "../lib/env";
+import { keepTabInside } from "../lib/focus-trap";
 import type { Word } from "../lib/types";
 import styles from "./DailyFlashcard.module.css";
 
@@ -16,6 +18,7 @@ interface Props {
 export default function DailyFlashcard({ word, onClose }: Props) {
   const [flipped, setFlipped] = useState(false);
   const cardRef = useRef<HTMLButtonElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -25,6 +28,7 @@ export default function DailyFlashcard({ word, onClose }: Props) {
     cardRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCloseRef.current();
+      if (isWeb()) keepTabInside(e, stageRef.current);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -36,7 +40,7 @@ export default function DailyFlashcard({ word, onClose }: Props) {
   return createPortal(
     <div className={styles.root}>
       <div className={styles.backdrop} onClick={onClose} aria-hidden="true" />
-      <div className={styles.stage} role="dialog" aria-modal="true" aria-label="오늘의 단어">
+      <div ref={stageRef} className={styles.stage} role="dialog" aria-modal="true" aria-label="오늘의 단어">
         <button
           ref={cardRef}
           type="button"

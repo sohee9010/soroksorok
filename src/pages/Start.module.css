@@ -255,3 +255,11 @@
     padding: 0;
   }
 }
+
+/* 웹: 마우스로 누르기 쉬운 크기 */
+:global(.web) .q {
+  width: 26px;
+  height: 26px;
+  margin-top: 0;
+  font-size: 14px;
+}

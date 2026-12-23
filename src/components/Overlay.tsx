@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { isWeb } from "../lib/env";
+import { keepTabInside } from "../lib/focus-trap";
 import styles from "./Overlay.module.css";
 
 interface Props {
@@ -28,6 +29,7 @@ export default function Overlay({ title, description, variant, onClose, children
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onCloseRef.current();
+      if (isWeb()) keepTabInside(e, panelRef.current);
     };
     window.addEventListener("keydown", onKey);
     return () => {
