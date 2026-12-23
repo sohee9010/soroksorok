@@ -546,9 +546,13 @@
   font-size: 15px;
 }
 
+/* 눌러도 반응이 없는 모형 버튼이라, 진짜 버튼(다음)과 헷갈리지 않게 웹에서는 뺀다 */
 :global(.web) .fakeButton {
-  min-height: 46px;
-  font-size: 15px;
+  display: none;
+}
+
+:global(.web) .wordCard:hover {
+  background: var(--color-accent-soft);
 }
 
 :global(.web) .types {
