@@ -10,7 +10,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(48, 40, 30, 0.32);
+  background: var(--color-dim);
   animation: fade 0.2s ease-out both;
 }
 

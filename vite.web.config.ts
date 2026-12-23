@@ -12,7 +12,8 @@ const webHead = (): Plugin => ({
     html: html
       .replace(/<title>.*<\/title>/, `<title>${TITLE}</title>`)
       // 웹에서는 글자를 키워 볼 수 있게 확대를 막지 않는다
-      .replace(", maximum-scale=1, user-scalable=no", ""),
+      .replace(", maximum-scale=1, user-scalable=no", "")
+      .replace("#f7f3ea", "#fbf7f0"),
     tags: [
       { tag: "meta", attrs: { name: "description", content: DESCRIPTION } },
       { tag: "link", attrs: { rel: "icon", type: "image/png", href: "./logo.png" } },

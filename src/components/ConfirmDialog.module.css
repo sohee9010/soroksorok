@@ -13,3 +13,10 @@
 .danger:active {
   background: #9e4a3e;
 }
+
+/* 웹: 마우스를 올려도 붉은 버튼 그대로, 조금 더 진하게 */
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .danger.danger:hover:not(:disabled) {
+    background: #9e4a3e;
+  }
+}

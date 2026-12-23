@@ -26,6 +26,14 @@
   --color-accent-ink: #735a2c; /* 아이보리 위 글자 */
   --color-sky-wash: #f4ecdd;
 
+  /* 주요 버튼 */
+  --color-cta: var(--color-accent-fill);
+  --color-cta-pressed: var(--color-accent-fill-pressed);
+  --color-on-cta: var(--color-ink);
+
+  /* 창 뒤 가림막 */
+  --color-dim: rgba(48, 40, 30, 0.32);
+
   /* 오늘의 단어 강조 */
   --color-mark: #f2e4bc; /* 버터빛 */
   --color-mark-line: #d9c07a; /* 금빛 밑줄 */
@@ -79,4 +87,32 @@
     --space-page: 40px;
     --header-height: 72px;
   }
+}
+
+/* 웹 색: 맑은 아이보리 바탕 + 코코아 버튼. 토스 앱은 위의 원래 색을 그대로 쓴다 */
+:root.web {
+  --color-bg: #fbf7f0;
+  --color-surface: #fffefb;
+  --color-ivory: #faf5ec;
+  --color-surface-sunken: #f4ede2;
+  --color-line: #e8dece;
+
+  --color-accent-soft: #f4ebde;
+  --color-accent-fill: #eadcc6; /* 고른 것·정답 표시 */
+  --color-accent-fill-pressed: #dfcdb1;
+  --color-accent-line: #dccbb4;
+  --color-accent-ink: #6b5440;
+  --color-sky-wash: #f4ebde;
+  --color-select: #6b5440;
+
+  --color-cta: #6b5440;
+  --color-cta-pressed: #594533;
+  --color-on-cta: #fffdf9;
+
+  --color-delete-bg: transparent;
+  --color-delete-bg-pressed: #f4ede2;
+
+  /* 어둡게 누르는 대신 아이보리 종이를 한 겹 덮은 느낌 */
+  --color-dim: rgba(244, 237, 226, 0.8);
+  --shadow-sheet: 0 2px 6px rgba(74, 58, 40, 0.06), 0 24px 64px rgba(74, 58, 40, 0.22);
 }

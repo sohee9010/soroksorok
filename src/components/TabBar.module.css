@@ -90,3 +90,7 @@
     height: 20px;
   }
 }
+
+:global(.web) .bar {
+  background: var(--color-bg);
+}

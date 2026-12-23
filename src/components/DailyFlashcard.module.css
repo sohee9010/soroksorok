@@ -13,6 +13,7 @@
   position: absolute;
   inset: 0;
   background: rgba(48, 40, 30, 0.36);
+  background: var(--flash-dim, rgba(48, 40, 30, 0.36));
   animation: fade 0.3s ease-out both;
 }
 
@@ -169,8 +170,8 @@
 }
 
 .write {
-  background: var(--color-accent-fill);
-  color: var(--color-ink);
+  background: var(--color-cta);
+  color: var(--color-on-cta);
 }
 
 .close {
@@ -188,5 +189,19 @@
 
   .inner {
     transition: none;
+  }
+}
+
+:global(.web) .root {
+  --flash-dim: var(--color-dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .write:hover {
+    background: var(--color-cta-pressed);
+  }
+
+  :global(.web) .close:hover {
+    background: var(--color-accent-soft);
   }
 }

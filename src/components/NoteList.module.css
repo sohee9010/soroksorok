@@ -144,3 +144,9 @@
     background: var(--color-accent-soft);
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .remove:hover {
+    background: var(--color-delete-bg-pressed);
+  }
+}

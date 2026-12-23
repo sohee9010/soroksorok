@@ -32,7 +32,7 @@
   font-weight: 700;
 }
 
-/* 주요 버튼: 옅은 하늘색 */
+/* 주요 버튼 */
 .button {
   display: inline-flex;
   align-items: center;
@@ -43,8 +43,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--radius-m);
-  background: var(--color-accent-fill);
-  color: var(--color-ink);
+  background: var(--color-cta);
+  color: var(--color-on-cta);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -52,7 +52,7 @@
 }
 
 .button:active {
-  background: var(--color-accent-fill-pressed);
+  background: var(--color-cta-pressed);
 }
 
 .button:disabled {
@@ -64,6 +64,7 @@
 .buttonSoft {
   composes: button;
   background: var(--color-accent-soft);
+  color: var(--color-ink);
 }
 
 .buttonSoft:active {
@@ -154,7 +155,11 @@
   }
 
   :global(.web) .button:hover:not(:disabled) {
-    background: var(--color-accent-fill-pressed);
+    background: var(--color-cta-pressed);
+  }
+
+  :global(.web) .buttonSoft:hover:not(:disabled) {
+    background: var(--color-accent-fill);
   }
 
   :global(.web) .buttonGhost:hover:not(:disabled) {

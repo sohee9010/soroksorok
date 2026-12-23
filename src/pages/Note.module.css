@@ -534,3 +534,13 @@
     background: var(--color-surface-sunken);
   }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.web) .refine:hover:not(:disabled) {
+    background: var(--color-accent-fill-pressed);
+  }
+
+  :global(.web) .bottom .delete:hover:not(:disabled) {
+    background: var(--color-delete-bg-pressed);
+  }
+}

@@ -70,9 +70,9 @@ html.web body {
   min-height: 100vh;
 }
 
-/* 팝업이 떠 있을 때(본문 스크롤 잠금) 비워 둔 자리도 뒷배경과 같은 어두운 색으로 */
+/* 팝업이 떠 있을 때(본문 스크롤 잠금) 비워 둔 자리도 뒷배경과 같은 색으로 */
 html.web:has(> body[style*="overflow: hidden"]) {
-  background: #b8b3aa;
+  background: #f5efe5;
 }
 
 /* 웹: 글씨체를 기다리는 짧은 동안 (lib/fonts.ts). 등장 애니메이션도 멈춰 두었다가 함께 시작한다 */

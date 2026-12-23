@@ -369,7 +369,7 @@
   inset: 0;
   z-index: 1;
   border: 0;
-  background: rgba(48, 40, 30, 0.32);
+  background: var(--color-dim);
   cursor: pointer;
   animation: fade 0.2s ease both;
 }
